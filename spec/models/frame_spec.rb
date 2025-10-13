@@ -48,6 +48,27 @@ RSpec.describe Frame, type: :model do
         expect(frame.errors[:height]).to include('must be greater than 0')
       end
     end
+
+    context 'when frames touch or overlap' do
+      it 'is invalid if frames touch' do
+        Frame.create!(center_x: 0, center_y: 0, width: 10, height: 10)
+        frame2 = Frame.new(center_x: 10, center_y: 0, width: 10, height: 10)
+        expect(frame2).not_to be_valid
+        expect(frame2.errors[:base]).to include('cannot touch another frame')
+      end
+
+      it 'is invalid if frames overlap' do
+        Frame.create!(center_x: 0, center_y: 0, width: 10, height: 10)
+        frame2 = Frame.new(center_x: 5, center_y: 0, width: 10, height: 10)
+        expect(frame2).not_to be_valid
+      end
+
+      it 'is valid if frames do not touch' do
+        Frame.create!(center_x: 0, center_y: 0, width: 10, height: 10)
+        frame2 = Frame.new(center_x: 20, center_y: 0, width: 10, height: 10)
+        expect(frame2).to be_valid
+      end
+    end
   end
 
   describe 'associations' do
