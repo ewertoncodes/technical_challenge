@@ -17,7 +17,7 @@ class Circle < ApplicationRecord
                             .detect { |other| circles_touch?(self, other) }
 
     if colliding_circle
-      errors.add(:base, I18n.t('errors.messages.circles_cannot_touch'))
+      errors.add(:base, I18n.t("errors.messages.circles_cannot_touch"))
     end
   end
 
@@ -48,7 +48,7 @@ class Circle < ApplicationRecord
 
     if circle_left < frame_left || circle_right > frame_right ||
        circle_top < frame_top || circle_bottom > frame_bottom
-       errors.add(:base, I18n.t('errors.messages.circle_must_fit_inside_frame'))
+       errors.add(:base, I18n.t("errors.messages.circle_must_fit_inside_frame"))
     end
   end
 end

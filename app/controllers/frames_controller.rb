@@ -5,7 +5,7 @@ class FramesController < ApplicationController
 
   def create
     frame = Frame.new(frame_params)
-    
+
     if frame.save
       render json: frame_with_circles(frame), status: :created
     else
@@ -17,9 +17,9 @@ class FramesController < ApplicationController
 
   def frame_params
     params.require(:frame).permit(
-      :center_x, 
-      :center_y, 
-      :width, 
+      :center_x,
+      :center_y,
+      :width,
       :height,
       circles_attributes: [
         :center_x,
@@ -56,6 +56,6 @@ class FramesController < ApplicationController
   end
 
   def render_parameter_missing_response(exception)
-    render json: { errors: ["Parâmetro 'frame' é obrigatório"] }, status: :unprocessable_entity
+    render json: { errors: [ "Parâmetro 'frame' é obrigatório" ] }, status: :unprocessable_entity
   end
 end

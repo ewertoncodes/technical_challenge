@@ -1,6 +1,6 @@
 class CirclesController < ApplicationController
-  before_action :set_circle, only: [:update, :destroy]
-  before_action :set_frame, only: [:create]
+  before_action :set_circle, only: [ :update, :destroy ]
+  before_action :set_frame, only: [ :create ]
 
   rescue_from ActiveRecord::RecordNotFound, with: :render_not_found
   rescue_from ActiveRecord::RecordInvalid, with: :render_unprocessable_entity_response
@@ -59,7 +59,7 @@ class CirclesController < ApplicationController
   end
 
   def render_not_found
-    render json: { errors: ["Circle or Frame not found"] }, status: :not_found
+    render json: { errors: [ "Circle or Frame not found" ] }, status: :not_found
   end
 
   def render_unprocessable_entity_response(exception)

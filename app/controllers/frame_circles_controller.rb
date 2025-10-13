@@ -16,7 +16,7 @@ class FrameCirclesController < ApplicationController
   def set_frame
     @frame = Frame.find(params[:frame_id])
   rescue ActiveRecord::RecordNotFound
-    render json: { errors: ["Frame not found"] }, status: :not_found
+    render json: { errors: [ "Frame not found" ] }, status: :not_found
   end
 
   def circle_params

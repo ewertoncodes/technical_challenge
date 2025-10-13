@@ -13,7 +13,7 @@ class Frame < ApplicationRecord
   def no_touching_other_frames
     Frame.where.not(id: id).each do |other_frame|
       if frames_touch?(self, other_frame)
-        errors.add(:base, I18n.t('errors.messages.frames_cannot_touch'))
+        errors.add(:base, I18n.t("errors.messages.frames_cannot_touch"))
         break
       end
     end

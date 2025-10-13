@@ -30,7 +30,7 @@ module TechnicalChallenge
     config.api_only = true
 
     config.hosts << "www.example.com"
-    
+
 
     Rails.application.config.middleware.insert_before 0, Rack::Cors do
       allow do
