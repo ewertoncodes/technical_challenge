@@ -10,25 +10,25 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_11_201522) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_13_004546) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
   create_table "circles", force: :cascade do |t|
     t.bigint "frame_id", null: false
-    t.decimal "center_x", precision: 10, scale: 2
-    t.decimal "center_y", precision: 10, scale: 2
-    t.decimal "diameter", precision: 10, scale: 2
+    t.decimal "center_x", precision: 8, scale: 2, null: false
+    t.decimal "center_y", precision: 8, scale: 2, null: false
+    t.decimal "diameter", precision: 8, scale: 2, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["frame_id"], name: "index_circles_on_frame_id"
   end
 
   create_table "frames", force: :cascade do |t|
-    t.decimal "center_x", precision: 10, scale: 2
-    t.decimal "center_y", precision: 10, scale: 2
-    t.decimal "width", precision: 10, scale: 2
-    t.decimal "height", precision: 10, scale: 2
+    t.decimal "center_x", precision: 8, scale: 2, null: false
+    t.decimal "center_y", precision: 8, scale: 2, null: false
+    t.decimal "width", precision: 8, scale: 2, null: false
+    t.decimal "height", precision: 8, scale: 2, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
