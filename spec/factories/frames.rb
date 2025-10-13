@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :frame do
-    sequence(:center_x) { |n| n * 5000 }  
+    sequence(:center_x) { |n| n * 5000 }
     sequence(:center_y) { |n| n * 5000 }
     width { 1000 }
     height { 1000 }

@@ -70,14 +70,14 @@ RSpec.describe Circle, type: :model do
       it 'allows creating circles that do not touch' do
         circle1 = create(:circle, frame: frame, center_x: 100, center_y: 100, diameter: 20)
         circle2 = build(:circle, frame: frame, center_x: 200, center_y: 200, diameter: 20)
-        
+
         expect(circle2).to be_valid
       end
 
       it 'allows circles with space between them' do
         circle1 = create(:circle, frame: frame, center_x: 100, center_y: 100, diameter: 20)
         circle2 = build(:circle, frame: frame, center_x: 300, center_y: 300, diameter: 20)
-        
+
         expect(circle2).to be_valid
       end
     end
@@ -86,7 +86,7 @@ RSpec.describe Circle, type: :model do
       it 'prevents creating circles that overlap' do
         circle1 = create(:circle, frame: frame, center_x: 100, center_y: 100, diameter: 20)
         circle2 = build(:circle, frame: frame, center_x: 105, center_y: 100, diameter: 20)
-        
+
         expect(circle2).not_to be_valid
         expect(circle2.errors[:base]).to include('cannot touch or overlap another circle in the same frame')
       end
@@ -94,14 +94,15 @@ RSpec.describe Circle, type: :model do
       it 'prevents creating circles that exactly touch' do
         circle1 = create(:circle, frame: frame, center_x: 100, center_y: 100, diameter: 20)
         circle2 = build(:circle, frame: frame, center_x: 120, center_y: 100, diameter: 20)
-        
+
         expect(circle2).not_to be_valid
+        expect(circle2.errors[:base]).to include(I18n.t('errors.messages.circles_cannot_touch'))
       end
 
       it 'prevents creating circles inside another circle' do
         circle1 = create(:circle, frame: frame, center_x: 100, center_y: 100, diameter: 30)
         circle2 = build(:circle, frame: frame, center_x: 100, center_y: 100, diameter: 10)
-        
+
         expect(circle2).not_to be_valid
       end
     end
@@ -113,14 +114,14 @@ RSpec.describe Circle, type: :model do
       it 'prevents updating to a position that causes collision' do
         circle2.center_x = 105
         circle2.center_y = 100
-        
+
         expect(circle2).not_to be_valid
       end
 
       it 'allows updating to a position that does not cause collision' do
         circle2.center_x = 400
         circle2.center_y = 400
-        
+
         expect(circle2).to be_valid
       end
     end
