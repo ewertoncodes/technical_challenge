@@ -13,6 +13,8 @@ cd technical_challenge
 
 # Execute a aplicação
 docker-compose up --build
+
+docker compose run web bundle exec rails db:migrate
 ```
 A API estará disponível em: http://localhost:3000
 A documentação Swagger estará disponível em: http://localhost:3000/api-docs
