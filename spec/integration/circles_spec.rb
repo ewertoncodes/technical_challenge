@@ -24,14 +24,14 @@ RSpec.describe 'Circles API', type: :request do
       response '201', 'circle created' do
         let(:frame) { Frame.create!(width: 100, height: 80, center_x: 50, center_y: 50) }
         let(:frame_id) { frame.id }
-        let(:circle) { { center_x: 10, center_y: 15, diameter: 5 } }
+        let(:circle) { { circle: { center_x: 10, center_y: 15, diameter: 5 } } }
         run_test!
       end
 
       response '422', 'validation error' do
         let(:frame) { Frame.create!(width: 100, height: 80, center_x: 50, center_y: 50) }
         let(:frame_id) { frame.id }
-        let(:circle) { { center_x: nil } }
+        let(:circle) { { circle: { center_x: nil } } }
         run_test!
       end
     end
@@ -58,7 +58,7 @@ RSpec.describe 'Circles API', type: :request do
 
       response '200', 'circle updated' do
         let(:frame) { Frame.create!(width: 100, height: 80, center_x: 50, center_y: 50) }
-        let(:circle_record) { Circle.create!(frame: frame, center_x: 10, center_y: 10, diameter: 5) }
+        let(:circle_record) { Circle.create!(frame: frame, center_x: 20, center_y: 20, diameter: 5) }
         let(:id) { circle_record.id }
         let(:circle) { { center_x: 20, center_y: 25 } }
         run_test!
@@ -66,7 +66,7 @@ RSpec.describe 'Circles API', type: :request do
 
       response '422', 'validation error' do
         let(:frame) { Frame.create!(width: 100, height: 80, center_x: 50, center_y: 50) }
-        let(:circle_record) { Circle.create!(frame: frame, center_x: 10, center_y: 10, diameter: 5) }
+        let(:circle_record) { Circle.create!(frame: frame, center_x: 20, center_y: 20, diameter: 5) }
         let(:id) { circle_record.id }
         let(:circle) { { center_x: nil } }
         run_test!
@@ -89,8 +89,9 @@ RSpec.describe 'Circles API', type: :request do
 
       response '200', 'list of circles' do
         let(:frame) { Frame.create!(width: 100, height: 80, center_x: 50, center_y: 50) }
-        let!(:circle1) { Circle.create!(frame: frame, center_x: 10, center_y: 10, diameter: 5) }
-        let!(:circle2) { Circle.create!(frame: frame, center_x: 20, center_y: 20, diameter: 5) }
+        let!(:circle1) { Circle.create!(frame: frame, center_x: 20, center_y: 20, diameter: 5) }
+        let!(:circle2) { Circle.create!(frame: frame, center_x: 40, center_y: 40, diameter: 5) }
+
         let(:center_x) { 10 }
         let(:center_y) { 10 }
         let(:radius) { 15 }
@@ -111,7 +112,7 @@ RSpec.describe 'Circles API', type: :request do
 
       response '204', 'circle deleted' do
         let(:frame) { Frame.create!(width: 100, height: 80, center_x: 50, center_y: 50) }
-        let!(:circle_record) { Circle.create!(frame: frame, center_x: 10, center_y: 10, diameter: 5) }
+        let!(:circle_record) { Circle.create!(frame: frame, center_x: 20, center_y: 20, diameter: 5) }
         let(:id) { circle_record.id }
         run_test!
       end

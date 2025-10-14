@@ -18,6 +18,17 @@ class FramesController < ApplicationController
     render json: frame_with_metrics(frame)
   end
 
+  def destroy
+    frame = Frame.find(params[:id])
+
+    if frame.circles.exists?
+      render json: { errors: ['cannot delete frame with circles'] }, status: :unprocessable_entity
+    else
+      frame.destroy
+      head :no_content
+    end
+  end
+
   private
 
   def frame_params
@@ -37,18 +48,18 @@ class FramesController < ApplicationController
   def frame_with_circles(frame)
     {
       id: frame.id,
-      center_x: frame.center_x,
-      center_y: frame.center_y,
-      width: frame.width,
-      height: frame.height,
+      center_x: frame.center_x.to_f,
+      center_y: frame.center_y.to_f,
+      width: frame.width.to_f,
+      height: frame.height.to_f,
       created_at: frame.created_at,
       updated_at: frame.updated_at,
       circles: frame.circles.map do |circle|
         {
           id: circle.id,
-          center_x: circle.center_x,
-          center_y: circle.center_y,
-          diameter: circle.diameter,
+          center_x: circle.center_x.to_f,
+          center_y: circle.center_y.to_f,
+          diameter: circle.diameter.to_f,
           created_at: circle.created_at,
           updated_at: circle.updated_at
         }
@@ -61,17 +72,27 @@ class FramesController < ApplicationController
 
     {
       id: frame.id,
-      center_x: frame.center_x,
-      center_y: frame.center_y,
-      width: frame.width,
-      height: frame.height,
+      center_x: frame.center_x.to_f,
+      center_y: frame.center_y.to_f,
+      width: frame.width.to_f,
+      height: frame.height.to_f,
       total_circles: circles.count,
-      circle_topmost: circles.min_by(&:center_y)&.as_json(only: %i[id center_x center_y diameter]),
-      circle_bottommost: circles.max_by(&:center_y)&.as_json(only: %i[id center_x center_y diameter]),
-      circle_leftmost: circles.min_by(&:center_x)&.as_json(only: %i[id center_x center_y diameter]),
-      circle_rightmost: circles.max_by(&:center_x)&.as_json(only: %i[id center_x center_y diameter]),
+      circle_topmost: serialize_circle(circles.min_by(&:center_y)),
+      circle_bottommost: serialize_circle(circles.max_by(&:center_y)),
+      circle_leftmost: serialize_circle(circles.min_by(&:center_x)),
+      circle_rightmost: serialize_circle(circles.max_by(&:center_x)),
       created_at: frame.created_at,
       updated_at: frame.updated_at
+    }
+  end
+
+  def serialize_circle(circle)
+    return nil unless circle
+    {
+      id: circle.id,
+      center_x: circle.center_x.to_f,
+      center_y: circle.center_y.to_f,
+      diameter: circle.diameter.to_f
     }
   end
 
@@ -80,6 +101,6 @@ class FramesController < ApplicationController
   end
 
   def render_parameter_missing_response(exception)
-    render json: { errors: [ "Parâmetro 'frame' é obrigatório" ] }, status: :unprocessable_entity
+    render json: { errors: ["Parâmetro 'frame' é obrigatório"] }, status: :unprocessable_entity
   end
 end
