@@ -3,6 +3,11 @@ class FramesController < ApplicationController
   rescue_from ActiveRecord::RecordInvalid, with: :render_unprocessable_entity_response
   rescue_from ActionController::ParameterMissing, with: :render_parameter_missing_response
 
+  def index
+    frames = Frame.all
+    render json: frames
+  end
+
   def create
     frame = Frame.new(frame_params)
 

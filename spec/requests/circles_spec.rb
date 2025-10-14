@@ -50,17 +50,21 @@ RSpec.describe 'Circles API', type: :request do
   end
 
   describe 'GET /circles' do
+    let!(:frame) { create(:frame, center_x: 150, center_y: 150, width: 500, height: 500) }
     let!(:circle1) { create(:circle, frame: frame, center_x: 100, center_y: 100, diameter: 20) }
     let!(:circle2) { create(:circle, frame: frame, center_x: 200, center_y: 200, diameter: 20) }
 
     it 'lists circles inside given radius' do
-      get circles_path, params: { center_x: 100, center_y: 100, radius: 50, frame_id: frame.id }
+      get '/circles', params: { center_x: 100, center_y: 100, radius: 50, frame_id: frame.id }
+
       expect(response).to have_http_status(:ok)
-      ids = json_response.map { |c| c['id'] }
+
+      ids = JSON.parse(response.body).map { |c| c['id'] }
       expect(ids).to include(circle1.id)
       expect(ids).not_to include(circle2.id)
     end
   end
+
 
   describe 'DELETE /circles/:id' do
     let!(:circle) { create(:circle, frame: frame, center_x: 100, center_y: 100, diameter: 50) }

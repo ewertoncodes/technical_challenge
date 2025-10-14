@@ -24,20 +24,29 @@ class CirclesController < ApplicationController
   end
 
   def index
-    cx = params[:center_x].to_f
-    cy = params[:center_y].to_f
-    radius = params[:radius].to_f
-    frame_id = params[:frame_id]
-
-    circles = Circle.all
-    circles = circles.where(frame_id: frame_id) if frame_id.present?
-    filtered = circles.select do |circle|
-      distance = Math.sqrt((circle.center_x - cx)**2 + (circle.center_y - cy)**2)
-      distance + circle.diameter/2.0 <= radius
+    if params[:frame_id].present?
+      frame = Frame.find(params[:frame_id])
+      circles = frame.circles
+    else
+      circles = Circle.all
     end
 
-    render json: filtered, status: :ok
+    if params[:center_x].present? && params[:center_y].present? && params[:radius].present?
+      cx = params[:center_x].to_f
+      cy = params[:center_y].to_f
+      radius = params[:radius].to_f
+
+      circles = circles.select do |circle|
+        distance = Math.sqrt((circle.center_x - cx)**2 + (circle.center_y - cy)**2)
+        distance + circle.diameter / 2.0 <= radius
+      end
+    end
+
+    render json: circles, status: :ok
+  rescue ActiveRecord::RecordNotFound
+    render json: { error: "Frame not found" }, status: :not_found
   end
+
 
   def destroy
     @circle.destroy
