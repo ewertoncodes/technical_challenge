@@ -22,7 +22,7 @@ class FramesController < ApplicationController
     frame = Frame.find(params[:id])
 
     if frame.circles.exists?
-      render json: { errors: ['cannot delete frame with circles'] }, status: :unprocessable_entity
+      render json: { errors: [ "cannot delete frame with circles" ] }, status: :unprocessable_entity
     else
       frame.destroy
       head :no_content
@@ -101,6 +101,6 @@ class FramesController < ApplicationController
   end
 
   def render_parameter_missing_response(exception)
-    render json: { errors: ["Parâmetro 'frame' é obrigatório"] }, status: :unprocessable_entity
+    render json: { errors: [ "Parâmetro 'frame' é obrigatório" ] }, status: :unprocessable_entity
   end
 end

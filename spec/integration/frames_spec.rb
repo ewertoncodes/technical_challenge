@@ -64,7 +64,7 @@ RSpec.describe 'Frames API', type: :request do
             width: { type: :number },
             height: { type: :number },
             total_circles: { type: :integer },
-            circle_topmost: { 
+            circle_topmost: {
               type: :object,
               properties: {
                 id: { type: :integer },
@@ -74,7 +74,7 @@ RSpec.describe 'Frames API', type: :request do
               },
               nullable: true
             },
-            circle_bottommost: { 
+            circle_bottommost: {
               type: :object,
               properties: {
                 id: { type: :integer },
@@ -84,7 +84,7 @@ RSpec.describe 'Frames API', type: :request do
               },
               nullable: true
             },
-            circle_leftmost: { 
+            circle_leftmost: {
               type: :object,
               properties: {
                 id: { type: :integer },
@@ -94,7 +94,7 @@ RSpec.describe 'Frames API', type: :request do
               },
               nullable: true
             },
-            circle_rightmost: { 
+            circle_rightmost: {
               type: :object,
               properties: {
                 id: { type: :integer },
