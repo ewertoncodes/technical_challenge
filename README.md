@@ -1,24 +1,25 @@
-# README
+### API de Quadros e Círculos
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+API RESTful para gerenciamento de quadros e círculos com validações geométricas, desenvolvida em Ruby on Rails. Permite cadastrar quadros e círculos, aplicando regras de posicionamento espacial para evitar sobreposições e garantir que os círculos estejam contidos dentro dos quadros.
 
-Things you may want to cover:
+### Pré-requisitos
+Docker
+Docker Compose
 
-* Ruby version
+# Clone o repositório
+```bash
+git clone https://github.com/ewertoncodes/technical_challenge.git
+cd technical_challenge
 
-* System dependencies
+# Execute a aplicação
+docker-compose up --build
+```
+A API estará disponível em: http://localhost:3000
+A documentação Swagger estará disponível em: http://localhost:3000/api-docs
 
-* Configuration
+### Testes
+```bash
+docker-compose run web rspec
+```
 
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+Este comando executa todos os testes automatizados da aplicação.
