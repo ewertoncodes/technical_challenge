@@ -13,6 +13,11 @@ class FramesController < ApplicationController
     end
   end
 
+  def show
+    frame = Frame.find(params[:id])
+    render json: frame_with_metrics(frame)
+  end
+
   private
 
   def frame_params
@@ -48,6 +53,25 @@ class FramesController < ApplicationController
           updated_at: circle.updated_at
         }
       end
+    }
+  end
+
+  def frame_with_metrics(frame)
+    circles = frame.circles
+
+    {
+      id: frame.id,
+      center_x: frame.center_x,
+      center_y: frame.center_y,
+      width: frame.width,
+      height: frame.height,
+      total_circles: circles.count,
+      circle_topmost: circles.min_by(&:center_y)&.as_json(only: %i[id center_x center_y diameter]),
+      circle_bottommost: circles.max_by(&:center_y)&.as_json(only: %i[id center_x center_y diameter]),
+      circle_leftmost: circles.min_by(&:center_x)&.as_json(only: %i[id center_x center_y diameter]),
+      circle_rightmost: circles.max_by(&:center_x)&.as_json(only: %i[id center_x center_y diameter]),
+      created_at: frame.created_at,
+      updated_at: frame.updated_at
     }
   end
 

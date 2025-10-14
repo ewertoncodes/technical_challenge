@@ -1,0 +1,229 @@
+---
+openapi: 3.0.1
+info:
+  title: Frames and Circles API
+  version: v1
+  description: API for managing frames and circles with geometric constraints
+paths:
+  "/frames/{frame_id}/circles":
+    post:
+      summary: Adds a circle to a frame
+      tags:
+      - Circles
+      parameters:
+      - name: frame_id
+        in: path
+        description: ID of the frame
+        required: true
+        schema:
+          type: integer
+      responses:
+        '201':
+          description: circle created
+        '422':
+          description: validation error
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                center_x:
+                  type: number
+                  example: 10.0
+                center_y:
+                  type: number
+                  example: 15.0
+                diameter:
+                  type: number
+                  example: 5.0
+              required:
+              - center_x
+              - center_y
+              - diameter
+  "/circles/{id}":
+    put:
+      summary: Updates a circle position
+      tags:
+      - Circles
+      parameters:
+      - name: id
+        in: path
+        description: ID of the circle
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: circle updated
+        '422':
+          description: validation error
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                center_x:
+                  type: number
+                  example: 20.0
+                center_y:
+                  type: number
+                  example: 25.0
+              required:
+              - center_x
+              - center_y
+    delete:
+      summary: Deletes a circle
+      tags:
+      - Circles
+      parameters:
+      - name: id
+        in: path
+        description: ID of the circle
+        required: true
+        schema:
+          type: integer
+      responses:
+        '204':
+          description: circle deleted
+        '404':
+          description: circle not found
+  "/circles":
+    get:
+      summary: Lists circles inside a radius
+      tags:
+      - Circles
+      parameters:
+      - name: center_x
+        in: query
+        required: true
+        schema:
+          type: number
+      - name: center_y
+        in: query
+        required: true
+        schema:
+          type: number
+      - name: radius
+        in: query
+        required: true
+        schema:
+          type: number
+      - name: frame_id
+        in: query
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: list of circles
+  "/frames":
+    post:
+      summary: Creates a new frame
+      tags:
+      - Frames
+      parameters: []
+      responses:
+        '201':
+          description: frame created
+        '422':
+          description: validation error
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                width:
+                  type: number
+                  example: 100.0
+                height:
+                  type: number
+                  example: 80.0
+                center_x:
+                  type: number
+                  example: 50.0
+                center_y:
+                  type: number
+                  example: 50.0
+                circles:
+                  type: array
+                  items:
+                    "$ref": "#/components/schemas/Circle"
+              required:
+              - width
+              - height
+              - center_x
+              - center_y
+  "/frames/{id}":
+    get:
+      summary: Returns frame details and circle metrics
+      tags:
+      - Frames
+      parameters:
+      - name: id
+        in: path
+        description: ID of the frame
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: frame details
+        '404':
+          description: frame not found
+    delete:
+      summary: Deletes a frame (only if no circles exist)
+      tags:
+      - Frames
+      parameters:
+      - name: id
+        in: path
+        description: ID of the frame
+        required: true
+        schema:
+          type: integer
+      responses:
+        '204':
+          description: frame deleted
+        '422':
+          description: cannot delete frame with circles
+components:
+  schemas:
+    Frame:
+      type: object
+      properties:
+        id:
+          type: integer
+        width:
+          type: number
+        height:
+          type: number
+        center_x:
+          type: number
+        center_y:
+          type: number
+      required:
+      - width
+      - height
+      - center_x
+      - center_y
+    Circle:
+      type: object
+      properties:
+        id:
+          type: integer
+        frame_id:
+          type: integer
+        center_x:
+          type: number
+        center_y:
+          type: number
+        diameter:
+          type: number
+      required:
+      - frame_id
+      - center_x
+      - center_y
+      - diameter
