@@ -49,7 +49,7 @@ group :development, :test do
   gem "factory_bot_rails"
   gem "faker"
   gem "shoulda-matchers", "~> 5.0"
-  gem 'rswag-api'
-  gem 'rswag-ui'
-  gem 'rswag-specs'
+  gem "rswag-api"
+  gem "rswag-ui"
+  gem "rswag-specs"
 end
